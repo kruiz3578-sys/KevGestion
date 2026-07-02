@@ -1,0 +1,28 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="com.kevgestion.model.Usuario" %>
+<%
+    Usuario usuarioSesion = (session != null) ? (Usuario) session.getAttribute("usuario") : null;
+%>
+<div class="topbar">
+    <div class="brand">
+        <div class="logo-circle">KG</div>
+        <span>KevGestion</span>
+    </div>
+    <div class="usuario-info">
+        <% if (usuarioSesion != null) { %>
+            <span><%= usuarioSesion.getNombreCompleto() %> &middot; <%= usuarioSesion.getRol() %></span>
+        <% } %>
+        <a href="${pageContext.request.contextPath}/logout" class="logout">Cerrar sesion</a>
+    </div>
+</div>
+
+<div class="contenedor">
+    <div class="nav-secundaria">
+        <a href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
+        <a href="${pageContext.request.contextPath}/pacientes">Pacientes</a>
+        <a href="${pageContext.request.contextPath}/historia-clinica">Historias Clinicas</a>
+        <% if (usuarioSesion != null && "ADMINISTRADOR".equals(String.valueOf(usuarioSesion.getRol()))) { %>
+            <a href="${pageContext.request.contextPath}/usuarios">Usuarios</a>
+        <% } %>
+    </div>
+</div>

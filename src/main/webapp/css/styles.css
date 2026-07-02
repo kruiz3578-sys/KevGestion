@@ -1,0 +1,356 @@
+/* ============================================================
+   KevGestion - Hoja de estilos principal
+   Paleta: azul institucional + blanco, estilo "sistema hospitalario"
+   ============================================================ */
+
+:root {
+    --azul-primario: #1a56a8;
+    --azul-oscuro: #0d3b73;
+    --azul-claro: #eaf2fb;
+    --verde-accion: #2fa84f;
+    --gris-texto: #3c4858;
+    --gris-borde: #d7dee8;
+    --rojo-error: #c0392b;
+    --sombra: 0 6px 18px rgba(13, 59, 115, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--gris-texto);
+    background-color: #f4f7fb;
+}
+
+/* ---------- HEADER SUPERIOR (barra azul) ---------- */
+.topbar {
+    background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-primario));
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--sombra);
+}
+
+.topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.topbar .brand .logo-circle {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    color: var(--azul-primario);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.topbar .usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.9rem;
+}
+
+.topbar a.logout {
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.topbar a.logout:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ---------- PANTALLA DE LOGIN ---------- */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-primario));
+}
+
+.login-card {
+    background: #fff;
+    width: 380px;
+    padding: 40px 32px;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.login-card .logo-circle-lg {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px auto;
+    background: var(--azul-primario);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.login-card h1 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+    color: var(--azul-oscuro);
+}
+
+.login-card p.subtitulo {
+    color: #7a8699;
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--gris-texto);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--azul-primario);
+    box-shadow: 0 0 0 3px rgba(26, 86, 168, 0.15);
+}
+
+.btn-primario {
+    width: 100%;
+    padding: 11px;
+    background: var(--azul-primario);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn-primario:hover {
+    background: var(--azul-oscuro);
+}
+
+.btn-accion {
+    background: var(--verde-accion);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.alerta-error {
+    background: #fdecea;
+    color: var(--rojo-error);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.alerta-ok {
+    background: #eafaf0;
+    color: var(--verde-accion);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+/* ---------- LAYOUT PRINCIPAL (post-login) ---------- */
+.contenedor {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.nav-secundaria {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-secundaria a {
+    text-decoration: none;
+    background: #fff;
+    color: var(--azul-primario);
+    border: 1px solid var(--gris-borde);
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all .2s;
+}
+
+.nav-secundaria a:hover,
+.nav-secundaria a.activo {
+    background: var(--azul-primario);
+    color: #fff;
+    border-color: var(--azul-primario);
+}
+
+/* ---------- TARJETAS DEL DASHBOARD ---------- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.card-metrica {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--sombra);
+    border-left: 5px solid var(--azul-primario);
+}
+
+.card-metrica .valor {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--azul-oscuro);
+}
+
+.card-metrica .etiqueta {
+    font-size: 0.85rem;
+    color: #7a8699;
+    margin-top: 4px;
+}
+
+/* ---------- PANEL / CAJAS DE CONTENIDO ---------- */
+.panel {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    color: var(--azul-oscuro);
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--gris-borde);
+    padding-bottom: 10px;
+}
+
+/* ---------- TABLAS ---------- */
+table.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+table.tabla-datos th {
+    background: var(--azul-claro);
+    color: var(--azul-oscuro);
+    text-align: left;
+    padding: 10px 12px;
+}
+
+table.tabla-datos td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gris-borde);
+}
+
+table.tabla-datos tr:hover {
+    background: #f8fafd;
+}
+
+/* ---------- BUSQUEDA POR DNI ---------- */
+.buscador-dni {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.buscador-dni input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+}
+
+/* ---------- TARJETA DE HISTORIA CLINICA ---------- */
+.historia-item {
+    border: 1px solid var(--gris-borde);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.historia-item .fecha {
+    color: var(--azul-primario);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-diagnostico {
+    background: #fdf2e3;
+    color: #a8641a;
+}
+
+.badge-tratamiento {
+    background: #e3f3fd;
+    color: #1a6fa8;
+}
+
+footer.pie {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #9aa5b5;
+    padding: 20px;
+}
